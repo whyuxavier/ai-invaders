@@ -229,21 +229,21 @@ txt(ctl?t('startTc'):t('startKb'),355,13,'#ffd7c4');
 function act(){if(g.st==='intro'){dismissIntro();return}if(g.st!=='play')start()}
 addEventListener('keydown',e=>{
 if(!lb.hidden){if(e.target===document.body&&(e.key===' '||e.key==='Enter')&&g.st!=='play'){e.preventDefault();$('#again').click()}return}
-const k=e.key.toLowerCase();
+const k=e.key.toLowerCase(),c=e.code;
 if(g.st==='intro'){dismissIntro();e.preventDefault();return}
-if(k==='p'||k==='escape'){menu.hidden?openMenu():closeMenu();e.preventDefault();return}
+if(k==='p'||c==='KeyP'||k==='escape'){menu.hidden?openMenu():closeMenu();e.preventDefault();return}
 if(!menu.hidden)return;
-if(k==='m'){setSnd(!SND);return}
-if(k==='f'&&AUTO_OK){setAuto(!AUTO_ON);return}
+if(k==='m'||c==='KeyM'){setSnd(!SND);return}
+if((k==='f'||c==='KeyF')&&AUTO_OK){setAuto(!AUTO_ON);return}
 
-if(k==='arrowleft'||k==='a')K.l=1;
-if(k==='arrowright'||k==='d')K.r=1;
+if(k==='arrowleft'||k==='a'||c==='KeyA')K.l=1;
+if(k==='arrowright'||k==='d'||c==='KeyD')K.r=1;
 if(k===' '||k==='enter'){K.f=1;act();e.preventDefault()}
 });
 addEventListener('keyup',e=>{
-const k=e.key.toLowerCase();
-if(k==='arrowleft'||k==='a')K.l=0;
-if(k==='arrowright'||k==='d')K.r=0;
+const k=e.key.toLowerCase(),c=e.code;
+if(k==='arrowleft'||k==='a'||c==='KeyA')K.l=0;
+if(k==='arrowright'||k==='d'||c==='KeyD')K.r=0;
 if(k===' '||k==='enter')K.f=0;
 });
 function bind(id,key,start){
