@@ -11,14 +11,14 @@
 <meta name="apple-mobile-web-app-title" content="AI Invaders">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><text y=%2250%22 font-size=%2252%22>👾</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 fill=%22%230b0b12%22/><path fill=%22%23d97757%22 d=%22M12 12h40v28H12z M4 20h8v8H4z M52 20h8v8h-8z M16 40h6v8h-6z M42 40h6v8h-6z M28 44h8v6h-8z%22/><path fill=%22%230b0b12%22 d=%22M20 20h6v8h-6z M38 20h6v8h-6z%22/></svg>">
 <style>
 :root{--bg:#0b0b12;--fg:#f4ece6;--c:#d97757;--btn:#1b1b28;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html,body{height:100%;margin:0;background:var(--bg);color:var(--fg);font-family:"Courier New",monospace}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden}
 h1{margin:0;font-size:14px;letter-spacing:2px;color:var(--c)}
 .hd{display:flex;align-items:center;gap:12px}
-#mb{font:inherit;font-weight:bold;width:26px;height:26px;padding:0;background:var(--btn);color:var(--fg);border:2px solid var(--c);border-radius:6px;cursor:pointer}
+#mb{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;color:var(--fg);background:var(--btn);color:var(--fg);border:2px solid var(--c);border-radius:6px;cursor:pointer}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.84);display:flex;align-items:center;justify-content:center;z-index:5;padding:16px;box-sizing:border-box}
 .ov[hidden]{display:none}
 .box{background:#14141f;border:3px solid var(--c);border-radius:10px;padding:18px 22px;max-width:340px;width:100%;text-align:center;font-size:14px;line-height:1.5;max-height:100%;overflow-y:auto;box-sizing:border-box}
@@ -31,7 +31,9 @@ h1{margin:0;font-size:14px;letter-spacing:2px;color:var(--c)}
 .box li{display:flex;justify-content:space-between;padding:2px 8px}
 .box li.me{background:#d9775533}
 .err{min-height:1.4em;margin:6px 0 0;color:#ff879b;font-size:12px}
-canvas{background:#000;border:3px solid var(--c);image-rendering:pixelated;width:min(94vw,calc((100vh - 170px)*.8),400px);aspect-ratio:4/5;touch-action:none}
+.wrap{position:relative;line-height:0}
+#mb svg{width:24px;height:24px}
+canvas{background:#000;border:3px solid var(--c);image-rendering:pixelated;width:min(94vw,calc((100vh - 120px)*.8),640px);aspect-ratio:4/5;touch-action:none}
 .pad{display:flex;gap:12px}
 .pad button{font:inherit;font-size:22px;padding:12px 24px;background:var(--btn);color:var(--fg);border:2px solid var(--c);border-radius:8px;touch-action:none;user-select:none}
 .hint{font-size:11px;opacity:.6}
@@ -46,22 +48,24 @@ canvas{background:#000;border:3px solid var(--c);image-rendering:pixelated;width
 #auto{margin:10px 0 4px}
 #ac{letter-spacing:4px;text-align:center;text-transform:uppercase;font-weight:bold}
 .box a.btn{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 16px;border:2px solid var(--c);border-radius:8px;background:var(--btn);color:var(--fg);text-decoration:none;font-size:16px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.pad{display:none}}
 </style>
 </head>
 <body>
-<div class="hd"><h1>CLAUDE vs GPT</h1><button id="mb" aria-label="Меню" title="Меню">☰</button></div>
-<canvas id="c" width="400" height="500"></canvas>
+<div class="hd"><h1>AI INVADERS</h1></div>
+<div class="wrap"><canvas id="c" width="400" height="500"></canvas><button id="mb" aria-label="Налаштування" title="Налаштування"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
 <div class="pad"><button id="bl">◀</button><button id="bf">FIRE</button><button id="br">▶</button></div>
-<div class="hint"></div>
 
 <div id="lb" class="ov" hidden><div class="box"><h2></h2><div class="sc"></div><div class="save" hidden><input id="nm" maxlength="12" placeholder="Твоє ім’я" autocomplete="off"> <button id="sv">Зберегти</button><p id="nickError" class="err" aria-live="polite"></p></div><h3>🏆 Список лідерів</h3><ol></ol><button id="again">Грати ще</button></div></div>
-<div id="menu" class="ov" hidden><div class="box"><h2>☰ Меню</h2>
+<div id="menu" class="ov" hidden><div class="box"><h2>Налаштування</h2>
 <div class="tabs"><button data-t="game" class="on">Гра</button><button data-t="top">Топ-10</button><button data-t="about">Про гру</button></div>
 <section data-p="game"><p>Колір персонажа</p><canvas id="pv" width="64" height="40" style="width:64px;height:40px;border:0"></canvas><div id="sw"></div><div id="auto" hidden><button id="ab"></button><div id="ap" hidden><p>Автопостріл назавжди на цьому пристрої — <b>10 грн</b>.<br>У коментарі до платежу вкажи код:</p><input id="ac" maxlength="5" autocomplete="off" spellcheck="false"><div class="row"><a class="btn" id="pay" target="_blank" rel="noopener">Оплатити</a><button id="chk">Перевірити</button></div><p id="ast" style="font-size:12px;min-height:1.4em;margin:6px 0 0"></p></div></div>
+<div class="row"><button id="snd"></button></div>
 <div class="row"><button id="resume" class="pri">▶ Продовжити</button><button id="quit">Завершити гру</button></div>
 <div class="row"><button id="inst" hidden>⬇ Встановити як додаток</button></div><p id="ios" hidden style="font-size:12px;opacity:.8;margin:6px 0 0">iPhone: «Поділитися» → «На початковий екран»</p></section>
 <section data-p="top" hidden><ol></ol></section>
-<section data-p="about" hidden><p>← → або A D — рух<br>Пробіл — вогонь<br>P / Esc — меню<br>F — автопостріл (якщо відкрито)<br>На телефоні — кнопки ◀ FIRE ▶</p><p>Знищ усі хвилі GPT, боса GPT-∞ і пройди супер-рівень проти GPT та Gemini, щоб Claude переміг.</p><a class="btn" href="https://github.com/whyuxavier/ai-invaders" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></section>
+<section data-p="about" hidden><p>← → або A D — рух<br>Пробіл або клік по полю — вогонь<br>P / Esc — меню<br>M — звук<br>F — автопостріл (якщо відкрито)<br>На телефоні — кнопки ◀ FIRE ▶ або тап по полю</p><p>Знищ усі хвилі GPT, боса GPT-∞ і пройди супер-рівень проти GPT та Gemini, щоб Claude переміг.</p><a class="btn" href="https://github.com/whyuxavier/ai-invaders" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Зірка на GitHub</a></section>
 </div></div>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d'),W=400,H=500;
@@ -71,7 +75,7 @@ cl:["..############..","..############..","..##.######.##..","..##.######.##..",
 };
 const WAVES=["Хвиля 1: GPT-3.5","Хвиля 2: GPT-4","Хвиля 3: GPT-5","БОС: GPT-∞","СУПЕР-РІВЕНЬ: GPT + Gemini"];
 const ROWC=["#10a37f","#19c39a","#0d8a6b","#34d6ae"];
-const K={l:0,r:0,f:0};
+const K={l:0,r:0,f:0,tap:0};
 const JAR_URL='',CHECK_URL='',PRICE=10,ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 let AUTO_OK=false,AUTO_ON=false,PCODE='';
 try{AUTO_OK=localStorage.getItem('cvg_auto')==='1';AUTO_ON=localStorage.getItem('cvg_auto_on')==='1';PCODE=localStorage.getItem('cvg_code')||''}catch(e){}
@@ -79,10 +83,12 @@ if(!/^[A-Z2-9]{5}$/.test(PCODE)){const a=new Uint8Array(5);crypto.getRandomValue
 const COLORS=['#d97757','#4da3ff','#34d399','#f472b6','#facc15','#f4ece6','#22d3ee','#f87171'];
 let PC=COLORS[0];
 try{const s=localStorage.getItem('cvg_color');if(COLORS.includes(s))PC=s}catch(e){}
+let SND=true,SEEN=false;
+try{SND=localStorage.getItem('cvg_sound')!=='0';SEEN=localStorage.getItem('cvg_seen')==='1'}catch(e){}
 let g={st:'menu'},stars=[],best=0;
 try{best=+localStorage.getItem('cvg_best')||0}catch(e){}
 for(let i=0;i<50;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:10+Math.random()*30});
-function beep(f,d=.08,t='square'){try{const a=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),v=a.createGain();o.type=t;o.frequency.value=f;v.gain.value=.04;o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+function beep(f,d=.08,t='square'){if(!SND)return;try{const a=beep.a||(beep.a=new (window.AudioContext||window.webkitAudioContext)());const o=a.createOscillator(),v=a.createGain();o.type=t;o.frequency.value=f;v.gain.value=.04;o.connect(v);v.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
 function spr(s,px,py,sc,col){x.fillStyle=col;for(let j=0;j<s.length;j++)for(let i=0;i<s[j].length;i++)if(s[j][i]==='#')x.fillRect(px+i*sc,py+j*sc,sc,sc)}
 function hit(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y}
 function spawn(){
@@ -93,6 +99,7 @@ g.dir=1;
 function start(){
 g={st:'play',p:{x:W/2-16,y:H-40,w:32,h:20},b:[],eb:[],pt:[],wave:0,score:0,lives:3,cd:0,et:1,inv:0,bosses:[],sw:null,msg:2};
 spawn();beep(440,.15);
+if(!SEEN)g.st='intro';
 }
 function mk(px,col,pc,hp,side){return{x:px,y:50,w:88,h:64,hp,max:hp,d:side?-1:1,fl:0,col,pc,bt:.85,side,slot:side,rage:0}}
 function superStart(){
@@ -130,7 +137,7 @@ for(const s of stars){s.y+=s.s*dt;if(s.y>H){s.y=0;s.x=Math.random()*W}}
 if(g.st!=='play')return;
 const p=g.p;p.x=Math.max(4,Math.min(W-p.w-4,p.x+(K.r-K.l)*230*dt));
 g.cd-=dt;g.inv-=dt;g.msg-=dt;
-if((K.f||(AUTO_OK&&AUTO_ON))&&g.cd<=0){g.b.push({x:p.x+15,y:p.y-8,w:3,h:9});g.cd=.35;beep(720,.05)}
+if((K.f||K.tap||(AUTO_OK&&AUTO_ON))&&g.cd<=0){g.b.push({x:p.x+15,y:p.y-8,w:3,h:9});g.cd=.35;beep(720,.05)}
 g.b.forEach(b=>b.y-=440*dt);g.b=g.b.filter(b=>b.y>-10);
 // enemies
 if(g.en.length){
@@ -186,24 +193,40 @@ x.fillStyle='#222';x.fillRect(bx,34,bw,8);x.fillStyle=B.col;x.fillRect(bx,34,bw*
 });
 if(warn)txt('ОБМІН!',H/2+40,20,'#ffd7c4');
 g.pt.forEach(q=>{x.fillStyle=q.c;x.fillRect(q.x,q.y,3,3)});
+x.textAlign='center';x.fillStyle='#d97757';x.font='bold 12px "Courier New",monospace';x.fillText(g.wave<3?'ХВИЛЯ '+(g.wave+1)+'/3':g.wave===3?'БОС':'СУПЕР-РІВЕНЬ',W/2,18);
 x.textAlign='left';x.fillStyle='#f4ece6';x.font='bold 14px "Courier New",monospace';x.fillText('SCORE '+g.score,8,18);
-for(let i=0;i<g.lives;i++)spr(SP.cl,W-70+i*22,8,1,PC);
+for(let i=0;i<g.lives;i++)spr(SP.cl,8+i*22,28,1,PC);
 if(g.msg>0&&g.st==='play')txt(WAVES[Math.min(g.wave,4)],H/2,18,'#ffd7c4');
+if(g.st==='intro')drawIntro();
 if(g.st==='win'||g.st==='lose'){
 x.fillStyle='rgba(0,0,0,.72)';x.fillRect(0,0,W,H);
 if(g.st==='win'){txt('CLAUDE ПЕРЕМІГ!',200,30,'#d97757');txt('GPT і Gemini знищено 🎉',235,16)}
-else{txt('GAME OVER',200,32,'#10a37f');txt('GPT цього разу сильніший…',235,14)}
+else{txt('ПОРАЗКА',200,32,'#10a37f');txt('GPT цього разу сильніший…',235,14)}
 txt('Очки: '+g.score+' · Рекорд: '+best,280,15);txt('ПРОБІЛ — ще раз',330,15,'#d97757');
 }
 }
 let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;update(dt);render();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
-function act(){if(g.st!=='play')start()}
+function markSeen(){SEEN=true;try{localStorage.setItem('cvg_seen','1')}catch(e){}}
+function dismissIntro(){if(g.st==='intro'){g.st='play';markSeen()}}
+function drawIntro(){
+const ctl=matchMedia('(pointer:coarse)').matches;
+x.fillStyle='rgba(0,0,0,.82)';x.fillRect(30,190,W-60,200);
+x.strokeStyle='#d97757';x.lineWidth=3;x.strokeRect(30,190,W-60,200);
+txt('КЕРУВАННЯ',222,18,'#d97757');
+txt(ctl?'◀ ▶  рух':'← →  або A D — рух',256,13);
+txt(ctl?'FIRE або тап по полю — постріл':'ПРОБІЛ або клік — постріл',282,13);
+txt('⚙ або P — налаштування',308,13);
+txt(ctl?'Торкнись будь-де, щоб почати':'Натисни будь-яку клавішу, щоб почати',355,13,'#ffd7c4');
+}
+function act(){if(g.st==='intro'){dismissIntro();return}if(g.st!=='play')start()}
 addEventListener('keydown',e=>{
-if(!lb.hidden)return;
+if(!lb.hidden){if(e.target===document.body&&(e.key===' '||e.key==='Enter')&&g.st!=='play'){e.preventDefault();$('#again').click()}return}
 const k=e.key.toLowerCase();
+if(g.st==='intro'){dismissIntro();e.preventDefault();return}
 if(k==='p'||k==='escape'){menu.hidden?openMenu():closeMenu();e.preventDefault();return}
 if(!menu.hidden)return;
+if(k==='m'){setSnd(!SND);return}
 if(k==='f'&&AUTO_OK){setAuto(!AUTO_ON);return}
 
 if(k==='arrowleft'||k==='a')K.l=1;
@@ -218,7 +241,7 @@ if(k===' '||k==='enter')K.f=0;
 });
 function bind(id,key,start){
 const b=document.getElementById(id);
-b.addEventListener('pointerdown',e=>{e.preventDefault();K[key]=1;if(start)act()});
+b.addEventListener('pointerdown',e=>{e.preventDefault();dismissIntro();K[key]=1;if(start)act()});
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>K[key]=0));
 }
 bind('bl','l');bind('br','r');bind('bf','f',true);
@@ -235,10 +258,11 @@ function isBanned(name){const clean=normalName(name);return BANNED_NICKNAMES.som
 function uniqueBoard(entries){const names=new Map();entries.forEach(e=>{const key=normalName(String(e.n||'')),old=names.get(key);if(key&&(!old||+e.s>+old.s))names.set(key,e)});return [...names.values()].sort((a,b)=>b.s-a.s)}
 async function loadBoard(){try{const r=await fetch(DB+'.json');if(!r.ok)throw 0;const o=await r.json()||{};rawBoard=Object.entries(o).map(([k,v])=>({k,n:String(v.n),s:+v.s,w:+v.w||0}));board=uniqueBoard(rawBoard);online=true}catch(_){rawBoard=getLB();board=uniqueBoard(rawBoard);online=false}}
 function draw(a,me,target=lb){const o=target.querySelector('ol');o.textContent='';if(!a.length){o.textContent='Поки порожньо';return}a.forEach((e,i)=>{const li=document.createElement('li');if(e===me)li.className='me';const l=document.createElement('span'),r=document.createElement('span');l.textContent=(i+1)+'. '+(e.w?'👑 ':'')+e.n;r.textContent=e.s;li.append(l,r);o.append(li)})}
-async function showLB(win){if(g.st==='play')return;$('h2').textContent=win?'🎉 Claude переміг!':'GAME OVER';$('.sc').textContent='Очки: '+g.score;try{ni.value=localStorage.getItem('cvg_name')||''}catch(_){}document.getElementById('nickError').textContent='';$('.save').hidden=true;$('ol').textContent='Завантаження…';lb.hidden=false;await loadBoard();if(g.st==='play')return;$('h3').textContent=online?'🏆 Список лідерів':'🏆 Мої рекорди (офлайн)';$('.save').hidden=g.score<=0;draw(board.slice(0,10))}
+async function showLB(win){if(g.st==='play')return;$('h2').textContent=win?'🎉 Claude переміг!':'ПОРАЗКА';$('.sc').textContent='Очки: '+g.score;try{ni.value=localStorage.getItem('cvg_name')||''}catch(_){}document.getElementById('nickError').textContent='';$('.save').hidden=true;$('ol').textContent='Завантаження…';lb.hidden=false;await loadBoard();if(g.st==='play')return;$('h3').textContent=online?'🏆 Топ-10':'🏆 Мої рекорди (офлайн)';$('.save').hidden=g.score<=0;draw(board.slice(0,10))}
 async function save(){const nickname=(ni.value.trim()||'Гравець').slice(0,12),error=document.getElementById('nickError');error.textContent='';if(isBanned(nickname)){error.textContent='Цей нікнейм не можна використовувати.';return}const e={n:nickname,s:g.score,w:g.st==='win'?1:0},same=board.find(x=>normalName(x.n)===normalName(e.n));try{localStorage.setItem('cvg_name',e.n)}catch(_){}if(same&&same.s>=e.s){error.textContent='Для цього імені вже збережено кращий або такий самий результат.';draw(board.slice(0,10),same);return}$('.save').hidden=true;if(online){try{const r=await fetch(DB+'/'+nameKey(e.n)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(e)});if(!r.ok)throw 0;await loadBoard();if(!online)throw 0;const duplicates=rawBoard.filter(x=>normalName(x.n)===normalName(e.n)&&x.k!==nameKey(e.n));await Promise.all(duplicates.map(x=>fetch(DB+'/'+x.k+'.json',{method:'DELETE'})));await loadBoard();draw(board.slice(0,10),board.find(x=>normalName(x.n)===normalName(e.n)));return}catch(_){error.textContent='Не вдалося зберегти в загальний рейтинг. Спробуй ще раз.';$('.save').hidden=false;return}}const a=uniqueBoard([...getLB(),e]);putLB(a);board=a;draw(a.slice(0,10),a.find(x=>normalName(x.n)===normalName(e.n)))}
 function tab(t){menu.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));menu.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==t)}
 function openMenu(){
+dismissIntro();
 if(g.st==='play')g.st='pause';else if(g.st!=='menu'&&g.st!=='pause')return;
 K.l=K.r=K.f=0;
 document.getElementById('resume').textContent=g.st==='pause'?'▶ Продовжити':'▶ Грати';
@@ -256,6 +280,10 @@ menu.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $('#sv').onclick=save;ni.onkeydown=e=>{if(e.key==='Enter')save()};$('#again').onclick=e=>{e.currentTarget.blur();lb.hidden=true;start()};document.getElementById('mb').onclick=e=>{e.currentTarget.blur();menu.hidden?openMenu():closeMenu()};document.getElementById('resume').onclick=()=>{if(g.st==='menu'){menu.hidden=true;start()}else closeMenu()};document.getElementById('quit').onclick=()=>{K.l=K.r=K.f=0;menu.hidden=true;g={st:'menu'}};menu.onclick=e=>{if(e.target===menu)closeMenu()};
 
 
+const snd=document.getElementById('snd');
+function sndUI(){snd.textContent='🔊 Звук: '+(SND?'ВКЛ':'ВИКЛ')}
+function setSnd(v){SND=v;try{localStorage.setItem('cvg_sound',v?'1':'0')}catch(e){}sndUI()}
+snd.onclick=()=>setSnd(!SND);sndUI();
 const au=document.getElementById('auto'),ab=document.getElementById('ab'),ap=document.getElementById('ap'),ac=document.getElementById('ac'),ast=document.getElementById('ast'),pay=document.getElementById('pay');
 function setAuto(v){AUTO_ON=v;try{localStorage.setItem('cvg_auto_on',v?'1':'0')}catch(e){}autoUI()}
 function autoUI(){
@@ -282,7 +310,9 @@ pay.onclick=()=>{try{localStorage.setItem('cvg_pay','1')}catch(e){}};
 document.getElementById('chk').onclick=()=>checkPaid(true);
 autoUI();
 try{if(CHECK_URL&&!AUTO_OK&&localStorage.getItem('cvg_pay'))checkPaid(false)}catch(e){}
-cv.addEventListener('pointerdown',act);
+cv.addEventListener('pointerdown',()=>{if(g.st!=='play'){act();return}K.tap=1});
+['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>K.tap=0));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&g.st==='play')openMenu()});
 let dip=null;const inst=document.getElementById('inst'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;inst.hidden=false});
 inst.onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;inst.hidden=true};
