@@ -54,18 +54,18 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
 </head>
 <body>
 <div class="hd"><h1>AI INVADERS</h1></div>
-<div class="wrap"><canvas id="c" width="400" height="500"></canvas><button id="mb" aria-label="Налаштування" title="Налаштування"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
+<div class="wrap"><canvas id="c" width="400" height="500"></canvas><button id="mb" data-i18n-aria="settings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg></button></div>
 <div class="pad"><button id="bl">◀</button><button id="bf">FIRE</button><button id="br">▶</button></div>
 
-<div id="lb" class="ov" hidden><div class="box"><h2></h2><div class="sc"></div><div class="save" hidden><input id="nm" maxlength="12" placeholder="Твоє ім’я" autocomplete="off"> <button id="sv">Зберегти</button><p id="nickError" class="err" aria-live="polite"></p></div><h3>🏆 Список лідерів</h3><ol></ol><button id="again">Грати ще</button></div></div>
-<div id="menu" class="ov" hidden><div class="box"><h2>Налаштування</h2>
-<div class="tabs"><button data-t="game" class="on">Гра</button><button data-t="top">Топ-10</button><button data-t="about">Про гру</button></div>
-<section data-p="game"><p>Колір персонажа</p><canvas id="pv" width="64" height="40" style="width:64px;height:40px;border:0"></canvas><div id="sw"></div><div id="auto" hidden><button id="ab"></button><div id="ap" hidden><p>Автопостріл назавжди на цьому пристрої — <b>10 грн</b>.<br>У коментарі до платежу вкажи код:</p><input id="ac" maxlength="5" autocomplete="off" spellcheck="false"><div class="row"><a class="btn" id="pay" target="_blank" rel="noopener">Оплатити</a><button id="chk">Перевірити</button></div><p id="ast" style="font-size:12px;min-height:1.4em;margin:6px 0 0"></p></div></div>
-<div class="row"><button id="snd"></button></div>
-<div class="row"><button id="resume" class="pri">▶ Продовжити</button><button id="quit">Завершити гру</button></div>
-<div class="row"><button id="inst" hidden>⬇ Встановити як додаток</button></div><p id="ios" hidden style="font-size:12px;opacity:.8;margin:6px 0 0">iPhone: «Поділитися» → «На початковий екран»</p></section>
+<div id="lb" class="ov" hidden><div class="box"><h2></h2><div class="sc"></div><div class="save" hidden><input id="nm" maxlength="12" data-i18n-ph="nameHolder" autocomplete="off"> <button id="sv" data-i18n="save">Зберегти</button><p id="nickError" class="err" aria-live="polite"></p></div><h3 data-i18n="boardOnline">🏆 Список лідерів</h3><ol></ol><button id="again" data-i18n="playAgain">Грати ще</button></div></div>
+<div id="menu" class="ov" hidden><div class="box"><h2 data-i18n="settings">Налаштування</h2>
+<div class="tabs"><button data-t="game" class="on" data-i18n="tabGame">Гра</button><button data-t="top" data-i18n="tabTop">Топ-10</button><button data-t="about" data-i18n="tabAbout">Про гру</button></div>
+<section data-p="game"><p data-i18n="color">Колір персонажа</p><canvas id="pv" width="64" height="40" style="width:64px;height:40px;border:0"></canvas><div id="sw"></div><div id="auto" hidden><button id="ab"></button><div id="ap" hidden><p data-i18n-html="autoBuy">Автопостріл назавжди на цьому пристрої — <b>10 грн</b>.<br>У коментарі до платежу вкажи код:</p><input id="ac" maxlength="5" autocomplete="off" spellcheck="false"><div class="row"><a class="btn" id="pay" target="_blank" rel="noopener" data-i18n="pay">Оплатити</a><button id="chk" data-i18n="check">Перевірити</button></div><p id="ast" style="font-size:12px;min-height:1.4em;margin:6px 0 0"></p></div></div>
+<div class="row"><button id="snd"></button><button id="lng"></button></div>
+<div class="row"><button id="resume" class="pri">▶ Продовжити</button><button id="quit" data-i18n="quit">Завершити гру</button></div>
+<div class="row"><button id="inst" hidden data-i18n="install">⬇ Встановити як додаток</button></div><p id="ios" hidden data-i18n="ios" style="font-size:12px;opacity:.8;margin:6px 0 0">iPhone: «Поділитися» → «На початковий екран»</p></section>
 <section data-p="top" hidden><ol></ol></section>
-<section data-p="about" hidden><p>← → або A D — рух<br>Пробіл або клік по полю — вогонь<br>P / Esc — меню<br>M — звук<br>F — автопостріл (якщо відкрито)<br>На телефоні — кнопки ◀ FIRE ▶ або тап по полю</p><p>Знищ усі хвилі GPT, боса GPT-∞ і пройди супер-рівень проти GPT та Gemini, щоб Claude переміг.</p><a class="btn" href="https://github.com/whyuxavier/ai-invaders" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Зірка на GitHub</a></section>
+<section data-p="about" hidden><p data-i18n-html="aboutKeys">← → або A D — рух<br>Пробіл або клік по полю — вогонь<br>P / Esc — меню<br>M — звук<br>F — автопостріл (якщо відкрито)<br>На телефоні — кнопки ◀ FIRE ▶ або тап по полю</p><p data-i18n="aboutStory">Знищ усі хвилі GPT, боса GPT-∞ і пройди супер-рівень проти GPT та Gemini, щоб Claude переміг.</p><a class="btn" href="https://github.com/whyuxavier/ai-invaders" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><span data-i18n="star">Зірка на GitHub</span></a></section>
 </div></div>
 <script>
 const cv=document.getElementById('c'),x=cv.getContext('2d'),W=400,H=500;
@@ -73,7 +73,14 @@ const SP={
 gpt:["..#.....#..","...#...#...","..#######..",".##.###.##.","###########","#.#######.#","#.#.....#.#","...##.##..."],
 cl:["..############..","..############..","..##.######.##..","..##.######.##..","################","################","..############..","..############..","...#.#....#.#...","...#.#....#.#..."]
 };
-const WAVES=["Хвиля 1: GPT-3.5","Хвиля 2: GPT-4","Хвиля 3: GPT-5","БОС: GPT-∞","СУПЕР-РІВЕНЬ: GPT + Gemini"];
+let LANG='uk';
+try{const s=localStorage.getItem('cvg_lang');LANG=(s==='en'||s==='uk')?s:((navigator.language||'').toLowerCase().startsWith('uk')?'uk':'en')}catch(e){}
+const I18N={
+uk:{settings:'Налаштування',tabGame:'Гра',tabTop:'Топ-10',tabAbout:'Про гру',color:'Колір персонажа',colorAria:'Колір',sound:'Звук',on:'ВКЛ',off:'ВИКЛ',lang:'Мова',resume:'▶ Продовжити',play:'▶ Грати',quit:'Завершити гру',install:'⬇ Встановити як додаток',ios:'iPhone: «Поділитися» → «На початковий екран»',playAgain:'Грати ще',save:'Зберегти',nameHolder:'Твоє ім’я',boardOnline:'🏆 Топ-10',boardOffline:'🏆 Мої рекорди (офлайн)',empty:'Поки порожньо',loading:'Завантаження…',player:'Гравець',saveErr:'Не вдалося зберегти в загальний рейтинг. Спробуй ще раз.',bannedName:'Цей нікнейм не можна використовувати.',sameScore:'Для цього імені вже збережено кращий або такий самий результат.',score:'Очки',record:'Рекорд',winTitle:'🎉 Claude переміг!',loseTitle:'ПОРАЗКА',winCanvas:'CLAUDE ПЕРЕМІГ!',loseCanvas:'ПОРАЗКА',winSub:'GPT і Gemini знищено 🎉',loseSub:'GPT цього разу сильніший…',again2:'ПРОБІЛ — ще раз',startHint:'Натисни ПРОБІЛ або тапни',waveLbl:'ХВИЛЯ',boss:'БОС',superLvl:'СУПЕР-РІВЕНЬ',wave0:'Хвиля 1: GPT-3.5',wave1:'Хвиля 2: GPT-4',wave2:'Хвиля 3: GPT-5',wave3:'БОС: GPT-∞',wave4:'СУПЕР-РІВЕНЬ: GPT + Gemini',swap:'ОБМІН!',introTitle:'КЕРУВАННЯ',mvKb:'← →  або A D — рух',mvTc:'◀ ▶  рух',fireKb:'ПРОБІЛ або клік — постріл',fireTc:'FIRE або тап по полю — постріл',menuKey:'⚙ або P — налаштування',startKb:'Натисни будь-яку клавішу, щоб почати',startTc:'Торкнись будь-де, щоб почати',aboutKeys:'← → або A D — рух<br>Пробіл або клік по полю — вогонь<br>P / Esc — меню<br>M — звук<br>F — автопостріл (якщо відкрито)<br>На телефоні — кнопки ◀ FIRE ▶ або тап по полю',aboutStory:'Знищ усі хвилі GPT, боса GPT-∞ і пройди супер-рівень проти GPT та Gemini, щоб Claude переміг.',star:'Зірка на GitHub',autoBuy:'Автопостріл назавжди на цьому пристрої — <b>10 грн</b>.<br>У коментарі до платежу вкажи код:',autoLbl:'⚡ Автопостріл',pay:'Оплатити',check:'Перевірити',codeLen:'Код має містити 5 символів',checking:'Перевіряю…',notFound:'Платіж ще не знайдено. Зазвичай до 2 хвилин — спробуй ще раз.',noNet:'Немає зв’язку. Спробуй пізніше.'},
+en:{settings:'Settings',tabGame:'Game',tabTop:'Top 10',tabAbout:'About',color:'Ship color',colorAria:'Color',sound:'Sound',on:'ON',off:'OFF',lang:'Language',resume:'▶ Resume',play:'▶ Play',quit:'Quit game',install:'⬇ Install as app',ios:'iPhone: Share → Add to Home Screen',playAgain:'Play again',save:'Save',nameHolder:'Your name',boardOnline:'🏆 Top 10',boardOffline:'🏆 My records (offline)',empty:'Nothing here yet',loading:'Loading…',player:'Player',saveErr:'Could not save to the shared leaderboard. Try again.',bannedName:'This name is not allowed.',sameScore:'A better or equal score is already saved for this name.',score:'Score',record:'Best',winTitle:'🎉 Claude wins!',loseTitle:'GAME OVER',winCanvas:'CLAUDE WINS!',loseCanvas:'GAME OVER',winSub:'GPT and Gemini defeated 🎉',loseSub:'GPT is stronger this time…',again2:'SPACE — play again',startHint:'Press SPACE or tap',waveLbl:'WAVE',boss:'BOSS',superLvl:'SUPER LEVEL',wave0:'Wave 1: GPT-3.5',wave1:'Wave 2: GPT-4',wave2:'Wave 3: GPT-5',wave3:'BOSS: GPT-∞',wave4:'SUPER LEVEL: GPT + Gemini',swap:'SWAP!',introTitle:'CONTROLS',mvKb:'← →  or A D — move',mvTc:'◀ ▶  move',fireKb:'SPACE or click — fire',fireTc:'FIRE or tap the field — fire',menuKey:'⚙ or P — settings',startKb:'Press any key to start',startTc:'Tap anywhere to start',aboutKeys:'← → or A D — move<br>Space or click the field — fire<br>P / Esc — menu<br>M — sound<br>F — auto-fire (if unlocked)<br>On a phone — ◀ FIRE ▶ buttons or tap the field',aboutStory:'Destroy all GPT waves and the GPT-∞ boss, then beat the super level against GPT and Gemini to make Claude win.',star:'Star on GitHub',autoBuy:'Auto-fire forever on this device — <b>10 UAH</b>.<br>Put this code in the payment comment:',autoLbl:'⚡ Auto-fire',pay:'Pay',check:'Check',codeLen:'The code must be 5 characters',checking:'Checking…',notFound:'Payment not found yet. Usually within 2 minutes — try again.',noNet:'No connection. Try again later.'}
+};
+function t(k){return (I18N[LANG]&&I18N[LANG][k])||I18N.uk[k]||k}
+
 const ROWC=["#10a37f","#19c39a","#0d8a6b","#34d6ae"];
 const K={l:0,r:0,f:0,tap:0};
 const JAR_URL='',CHECK_URL='',PRICE=10,ALPHA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -177,7 +184,7 @@ x.fillStyle='#fff';stars.forEach(s=>x.fillRect(s.x,s.y,s.s>25?2:1,s.s>25?2:1));
 if(g.st==='menu'){
 spr(SP.cl,W/2-64,120,8,PC);
 txt('CLAUDE',260,34,'#d97757');txt('vs',290,18);txt('ChatGPT',325,34,'#10a37f');
-txt('Натисни ПРОБІЛ або тапни',390,14);if(best)txt('Рекорд: '+best,425,14,'#d97757');return;
+txt(t('startHint'),390,14);if(best)txt(t('record')+': '+best,425,14,'#d97757');return;
 }
 const p=g.p;
 if(g.inv<=0||(g.inv*10|0)%2)spr(SP.cl,p.x,p.y,2,PC);
@@ -191,18 +198,18 @@ spr(SP.gpt,B.x,B.y,8,f?'#fff':B.col);
 const bw=sup?170:280,bx=sup?20+B.slot*210:60;
 x.fillStyle='#222';x.fillRect(bx,34,bw,8);x.fillStyle=B.col;x.fillRect(bx,34,bw*B.hp/B.max,8);
 });
-if(warn)txt('ОБМІН!',H/2+40,20,'#ffd7c4');
+if(warn)txt(t('swap'),H/2+40,20,'#ffd7c4');
 g.pt.forEach(q=>{x.fillStyle=q.c;x.fillRect(q.x,q.y,3,3)});
-x.textAlign='center';x.fillStyle='#d97757';x.font='bold 12px "Courier New",monospace';x.fillText(g.wave<3?'ХВИЛЯ '+(g.wave+1)+'/3':g.wave===3?'БОС':'СУПЕР-РІВЕНЬ',W/2,18);
+x.textAlign='center';x.fillStyle='#d97757';x.font='bold 12px "Courier New",monospace';x.fillText(g.wave<3?t('waveLbl')+' '+(g.wave+1)+'/3':g.wave===3?t('boss'):t('superLvl'),W/2,18);
 x.textAlign='left';x.fillStyle='#f4ece6';x.font='bold 14px "Courier New",monospace';x.fillText('SCORE '+g.score,8,18);
 for(let i=0;i<g.lives;i++)spr(SP.cl,8+i*22,28,1,PC);
-if(g.msg>0&&g.st==='play')txt(WAVES[Math.min(g.wave,4)],H/2,18,'#ffd7c4');
+if(g.msg>0&&g.st==='play')txt(t('wave'+Math.min(g.wave,4)),H/2,18,'#ffd7c4');
 if(g.st==='intro')drawIntro();
 if(g.st==='win'||g.st==='lose'){
 x.fillStyle='rgba(0,0,0,.72)';x.fillRect(0,0,W,H);
-if(g.st==='win'){txt('CLAUDE ПЕРЕМІГ!',200,30,'#d97757');txt('GPT і Gemini знищено 🎉',235,16)}
-else{txt('ПОРАЗКА',200,32,'#10a37f');txt('GPT цього разу сильніший…',235,14)}
-txt('Очки: '+g.score+' · Рекорд: '+best,280,15);txt('ПРОБІЛ — ще раз',330,15,'#d97757');
+if(g.st==='win'){txt(t('winCanvas'),200,30,'#d97757');txt(t('winSub'),235,16)}
+else{txt(t('loseCanvas'),200,32,'#10a37f');txt(t('loseSub'),235,14)}
+txt(t('score')+': '+g.score+' · '+t('record')+': '+best,280,15);txt(t('again2'),330,15,'#d97757');
 }
 }
 let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;update(dt);render();requestAnimationFrame(loop)}
@@ -213,11 +220,11 @@ function drawIntro(){
 const ctl=matchMedia('(pointer:coarse)').matches;
 x.fillStyle='rgba(0,0,0,.82)';x.fillRect(30,190,W-60,200);
 x.strokeStyle='#d97757';x.lineWidth=3;x.strokeRect(30,190,W-60,200);
-txt('КЕРУВАННЯ',222,18,'#d97757');
-txt(ctl?'◀ ▶  рух':'← →  або A D — рух',256,13);
-txt(ctl?'FIRE або тап по полю — постріл':'ПРОБІЛ або клік — постріл',282,13);
-txt('⚙ або P — налаштування',308,13);
-txt(ctl?'Торкнись будь-де, щоб почати':'Натисни будь-яку клавішу, щоб почати',355,13,'#ffd7c4');
+txt(t('introTitle'),222,18,'#d97757');
+txt(ctl?t('mvTc'):t('mvKb'),256,13);
+txt(ctl?t('fireTc'):t('fireKb'),282,13);
+txt(t('menuKey'),308,13);
+txt(ctl?t('startTc'):t('startKb'),355,13,'#ffd7c4');
 }
 function act(){if(g.st==='intro'){dismissIntro();return}if(g.st!=='play')start()}
 addEventListener('keydown',e=>{
@@ -257,51 +264,51 @@ function nameKey(name){return 'n_'+btoa(unescape(encodeURIComponent(normalName(n
 function isBanned(name){const clean=normalName(name);return BANNED_NICKNAMES.some(word=>clean.includes(word))}
 function uniqueBoard(entries){const names=new Map();entries.forEach(e=>{const key=normalName(String(e.n||'')),old=names.get(key);if(key&&(!old||+e.s>+old.s))names.set(key,e)});return [...names.values()].sort((a,b)=>b.s-a.s)}
 async function loadBoard(){try{const r=await fetch(DB+'.json');if(!r.ok)throw 0;const o=await r.json()||{};rawBoard=Object.entries(o).map(([k,v])=>({k,n:String(v.n),s:+v.s,w:+v.w||0}));board=uniqueBoard(rawBoard);online=true}catch(_){rawBoard=getLB();board=uniqueBoard(rawBoard);online=false}}
-function draw(a,me,target=lb){const o=target.querySelector('ol');o.textContent='';if(!a.length){o.textContent='Поки порожньо';return}a.forEach((e,i)=>{const li=document.createElement('li');if(e===me)li.className='me';const l=document.createElement('span'),r=document.createElement('span');l.textContent=(i+1)+'. '+(e.w?'👑 ':'')+e.n;r.textContent=e.s;li.append(l,r);o.append(li)})}
-async function showLB(win){if(g.st==='play')return;$('h2').textContent=win?'🎉 Claude переміг!':'ПОРАЗКА';$('.sc').textContent='Очки: '+g.score;try{ni.value=localStorage.getItem('cvg_name')||''}catch(_){}document.getElementById('nickError').textContent='';$('.save').hidden=true;$('ol').textContent='Завантаження…';lb.hidden=false;await loadBoard();if(g.st==='play')return;$('h3').textContent=online?'🏆 Топ-10':'🏆 Мої рекорди (офлайн)';$('.save').hidden=g.score<=0;draw(board.slice(0,10))}
-async function save(){const nickname=(ni.value.trim()||'Гравець').slice(0,12),error=document.getElementById('nickError');error.textContent='';if(isBanned(nickname)){error.textContent='Цей нікнейм не можна використовувати.';return}const e={n:nickname,s:g.score,w:g.st==='win'?1:0},same=board.find(x=>normalName(x.n)===normalName(e.n));try{localStorage.setItem('cvg_name',e.n)}catch(_){}if(same&&same.s>=e.s){error.textContent='Для цього імені вже збережено кращий або такий самий результат.';draw(board.slice(0,10),same);return}$('.save').hidden=true;if(online){try{const r=await fetch(DB+'/'+nameKey(e.n)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(e)});if(!r.ok)throw 0;await loadBoard();if(!online)throw 0;const duplicates=rawBoard.filter(x=>normalName(x.n)===normalName(e.n)&&x.k!==nameKey(e.n));await Promise.all(duplicates.map(x=>fetch(DB+'/'+x.k+'.json',{method:'DELETE'})));await loadBoard();draw(board.slice(0,10),board.find(x=>normalName(x.n)===normalName(e.n)));return}catch(_){error.textContent='Не вдалося зберегти в загальний рейтинг. Спробуй ще раз.';$('.save').hidden=false;return}}const a=uniqueBoard([...getLB(),e]);putLB(a);board=a;draw(a.slice(0,10),a.find(x=>normalName(x.n)===normalName(e.n)))}
+function draw(a,me,target=lb){const o=target.querySelector('ol');o.textContent='';if(!a.length){o.textContent=t('empty');return}a.forEach((e,i)=>{const li=document.createElement('li');if(e===me)li.className='me';const l=document.createElement('span'),r=document.createElement('span');l.textContent=(i+1)+'. '+(e.w?'👑 ':'')+e.n;r.textContent=e.s;li.append(l,r);o.append(li)})}
+async function showLB(win){if(g.st==='play')return;$('h2').textContent=win?t('winTitle'):t('loseTitle');$('.sc').textContent=t('score')+': '+g.score;try{ni.value=localStorage.getItem('cvg_name')||''}catch(_){}document.getElementById('nickError').textContent='';$('.save').hidden=true;$('ol').textContent=t('loading');lb.hidden=false;await loadBoard();if(g.st==='play')return;$('h3').textContent=online?t('boardOnline'):t('boardOffline');$('.save').hidden=g.score<=0;draw(board.slice(0,10))}
+async function save(){const nickname=(ni.value.trim()||t('player')).slice(0,12),error=document.getElementById('nickError');error.textContent='';if(isBanned(nickname)){error.textContent=t('bannedName');return}const e={n:nickname,s:g.score,w:g.st==='win'?1:0},same=board.find(x=>normalName(x.n)===normalName(e.n));try{localStorage.setItem('cvg_name',e.n)}catch(_){}if(same&&same.s>=e.s){error.textContent=t('sameScore');draw(board.slice(0,10),same);return}$('.save').hidden=true;if(online){try{const r=await fetch(DB+'/'+nameKey(e.n)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(e)});if(!r.ok)throw 0;await loadBoard();if(!online)throw 0;const duplicates=rawBoard.filter(x=>normalName(x.n)===normalName(e.n)&&x.k!==nameKey(e.n));await Promise.all(duplicates.map(x=>fetch(DB+'/'+x.k+'.json',{method:'DELETE'})));await loadBoard();draw(board.slice(0,10),board.find(x=>normalName(x.n)===normalName(e.n)));return}catch(_){error.textContent=t('saveErr');$('.save').hidden=false;return}}const a=uniqueBoard([...getLB(),e]);putLB(a);board=a;draw(a.slice(0,10),a.find(x=>normalName(x.n)===normalName(e.n)))}
 function tab(t){menu.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));menu.querySelectorAll('[data-p]').forEach(s=>s.hidden=s.dataset.p!==t)}
 function openMenu(){
 dismissIntro();
 if(g.st==='play')g.st='pause';else if(g.st!=='menu'&&g.st!=='pause')return;
 K.l=K.r=K.f=0;
-document.getElementById('resume').textContent=g.st==='pause'?'▶ Продовжити':'▶ Грати';
+document.getElementById('resume').textContent=g.st==='pause'?t('resume'):t('play');
 document.getElementById('quit').hidden=g.st!=='pause';
 tab('game');menu.hidden=false;
-menu.querySelector('ol').textContent='Завантаження…';
+menu.querySelector('ol').textContent=t('loading');
 loadBoard().then(()=>{if(!menu.hidden)draw(board.slice(0,10),null,menu)});
 }
 function closeMenu(){menu.hidden=true;if(g.st==='pause')g.st='play'}
 const sw=document.getElementById('sw'),pv=document.getElementById('pv').getContext('2d');
 function mark(){[...sw.children].forEach((b,i)=>b.classList.toggle('on',COLORS[i]===PC));pv.clearRect(0,0,64,40);pv.fillStyle=PC;SP.cl.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch==='#')pv.fillRect(i*4,j*4,4,4)}))}
-COLORS.forEach(c=>{const b=document.createElement('button');b.className='dot';b.style.background=c;b.setAttribute('aria-label','Колір '+c);b.onclick=()=>{PC=c;try{localStorage.setItem('cvg_color',c)}catch(_){}mark()};sw.append(b)});
+COLORS.forEach(c=>{const b=document.createElement('button');b.className='dot';b.style.background=c;b.setAttribute('aria-label',t('colorAria')+' '+c);b.onclick=()=>{PC=c;try{localStorage.setItem('cvg_color',c)}catch(_){}mark()};sw.append(b)});
 mark();
 menu.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>tab(b.dataset.t));
 $('#sv').onclick=save;ni.onkeydown=e=>{if(e.key==='Enter')save()};$('#again').onclick=e=>{e.currentTarget.blur();lb.hidden=true;start()};document.getElementById('mb').onclick=e=>{e.currentTarget.blur();menu.hidden?openMenu():closeMenu()};document.getElementById('resume').onclick=()=>{if(g.st==='menu'){menu.hidden=true;start()}else closeMenu()};document.getElementById('quit').onclick=()=>{K.l=K.r=K.f=0;menu.hidden=true;g={st:'menu'}};menu.onclick=e=>{if(e.target===menu)closeMenu()};
 
 
 const snd=document.getElementById('snd');
-function sndUI(){snd.textContent='🔊 Звук: '+(SND?'ВКЛ':'ВИКЛ')}
+function sndUI(){snd.textContent='🔊 '+t('sound')+': '+(SND?t('on'):t('off'))}
 function setSnd(v){SND=v;try{localStorage.setItem('cvg_sound',v?'1':'0')}catch(e){}sndUI()}
 snd.onclick=()=>setSnd(!SND);sndUI();
 const au=document.getElementById('auto'),ab=document.getElementById('ab'),ap=document.getElementById('ap'),ac=document.getElementById('ac'),ast=document.getElementById('ast'),pay=document.getElementById('pay');
 function setAuto(v){AUTO_ON=v;try{localStorage.setItem('cvg_auto_on',v?'1':'0')}catch(e){}autoUI()}
 function autoUI(){
 au.hidden=!(JAR_URL&&CHECK_URL);
-ab.textContent=AUTO_OK?'⚡ Автопостріл: '+(AUTO_ON?'ВКЛ':'ВИКЛ'):'⚡ Автопостріл 🔒';
+ab.textContent=AUTO_OK?t('autoLbl')+': '+(AUTO_ON?t('on'):t('off')):t('autoLbl')+' 🔒';
 ab.classList.toggle('pri',AUTO_OK&&AUTO_ON);
 if(AUTO_OK)ap.hidden=true;
 pay.href=JAR_URL+(JAR_URL.includes('?')?'&':'?')+'a='+PRICE+'&t='+encodeURIComponent(ac.value);
 }
 async function checkPaid(manual){
 const c=ac.value;
-if(c.length!==5){ast.textContent='Код має містити 5 символів';return}
-if(manual)ast.textContent='Перевіряю…';
+if(c.length!==5){ast.textContent=t('codeLen');return}
+if(manual)ast.textContent=t('checking');
 try{
 const j=await(await fetch(CHECK_URL+'?code='+c)).json();
 if(j.ok){AUTO_OK=true;PCODE=c;try{localStorage.setItem('cvg_auto','1');localStorage.setItem('cvg_code',c)}catch(e){}ast.textContent='';setAuto(true)}
-else if(manual)ast.textContent='Платіж ще не знайдено. Зазвичай до 2 хвилин — спробуй ще раз.'
-}catch(e){if(manual)ast.textContent='Немає зв’язку. Спробуй пізніше.'}
+else if(manual)ast.textContent=t('notFound')
+}catch(e){if(manual)ast.textContent=t('noNet')}
 }
 ac.value=PCODE;
 ac.oninput=()=>{ac.value=ac.value.toUpperCase().replace(/[^A-Z0-9]/g,'');autoUI()};
@@ -313,6 +320,20 @@ try{if(CHECK_URL&&!AUTO_OK&&localStorage.getItem('cvg_pay'))checkPaid(false)}cat
 cv.addEventListener('pointerdown',()=>{if(g.st!=='play'){act();return}K.tap=1});
 ['pointerup','pointercancel','pointerleave'].forEach(ev=>cv.addEventListener(ev,()=>K.tap=0));
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&g.st==='play')openMenu()});
+function langUI(){document.getElementById('lng').textContent='🌐 '+t('lang')+': '+(LANG==='uk'?'UK':'EN')}
+function applyLang(){
+document.documentElement.lang=LANG;
+document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
+document.querySelectorAll('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));
+document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));
+document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const v=t(el.dataset.i18nAria);el.setAttribute('aria-label',v);el.title=v});
+document.getElementById('resume').textContent=g.st==='pause'?t('resume'):t('play');
+sndUI();autoUI();langUI();
+}
+function setLang(v){LANG=v;try{localStorage.setItem('cvg_lang',v)}catch(e){}applyLang()}
+document.getElementById('lng').onclick=()=>setLang(LANG==='uk'?'en':'uk');
+applyLang();
+
 let dip=null;const inst=document.getElementById('inst'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;inst.hidden=false});
 inst.onclick=async()=>{if(!dip)return;dip.prompt();await dip.userChoice;dip=null;inst.hidden=true};
